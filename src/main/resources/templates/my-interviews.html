@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Interview Schedule | SkillBridgeAI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h2 class="mb-0">My Interview Schedule</h2>
+                <a href="/student-dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(interviews)}" class="alert alert-info">
+                No interviews have been scheduled for your applications yet.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(interviews)}" class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Mode</th>
+                        <th>Interviewer</th>
+                        <th>Meeting Link / Venue</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="interview : ${interviews}">
+                        <td th:text="${interview.application.job.title}">Job</td>
+                        <td th:text="${interview.application.job.company}">Company</td>
+                        <td th:text="${interview.interviewDate}">Date</td>
+                        <td th:text="${interview.interviewTime}">Time</td>
+                        <td th:text="${interview.mode}">Mode</td>
+                        <td th:text="${interview.interviewer != null and !#strings.isEmpty(interview.interviewer) ? interview.interviewer : 'Not specified'}">Interviewer</td>
+                        <td>
+                            <a th:if="${interview.mode == 'Online' and interview.meetingLink != null and !#strings.isEmpty(interview.meetingLink)}"
+                               th:href="${interview.meetingLink}" th:text="${interview.meetingLink}" target="_blank" rel="noopener">Join interview</a>
+                            <span th:unless="${interview.mode == 'Online' and interview.meetingLink != null and !#strings.isEmpty(interview.meetingLink)}"
+                                  th:text="${interview.meetingLink != null and !#strings.isEmpty(interview.meetingLink) ? interview.meetingLink : 'Not provided'}">Not provided</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
